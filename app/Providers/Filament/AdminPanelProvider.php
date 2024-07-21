@@ -4,7 +4,6 @@ namespace App\Providers\Filament;
 
 use App\Filament\App\Pages;
 use App\Http\Middleware\TeamsPermission;
-use App\Models\Team;
 use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -66,7 +65,6 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
-                TeamsPermission::class,
             ]);
 
         // if (Features::hasApiFeatures()) {
@@ -80,7 +78,7 @@ class AdminPanelProvider extends PanelProvider
         //     ]);
         // }
 
-        if (Features::hasTeamFeatures()) {
+/**        if (Features::hasTeamFeatures()) {
             $panel
                 ->tenant(Team::class, ownershipRelationship: 'team')
                 ->tenantRegistration(Pages\CreateTeam::class)
@@ -94,7 +92,7 @@ class AdminPanelProvider extends PanelProvider
                             : url($panel->getPath())),
                 ]);
         }
-
+**/
         return $panel;
     }
 
