@@ -49,4 +49,18 @@ class LandlordResourceTest extends TestCase
         $this->assertArrayHasKey('create', $pages);
         $this->assertArrayHasKey('edit', $pages);
     }
+
+    public function test_landlord_resource_filters()
+    {
+        $filters = LandlordResource::getFilters();
+
+        $this->assertIsArray($filters);
+    }
+
+    public function test_landlord_resource_actions()
+    {
+        $actions = LandlordResource::getActions();
+
+        $this->assertIsArray($actions);
+    }
 }
