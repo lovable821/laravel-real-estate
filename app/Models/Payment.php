@@ -16,6 +16,7 @@ class Payment extends Model
         'status',
         'payment_method',
         'tenant_id',
+        'invoice_id',
     ];
 
     protected $casts = [
@@ -26,6 +27,11 @@ class Payment extends Model
     public function tenant()
     {
         return $this->belongsTo(Tenant::class);
+    }
+
+    public function invoice()
+    {
+        return $this->belongsTo(Invoice::class);
     }
 
     public static function boot()
